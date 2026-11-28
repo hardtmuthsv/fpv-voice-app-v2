@@ -1,5 +1,5 @@
 {
-  "name": "fpv-voice-app",
+  "name": "fpv-voice-app-v2",
   "type": "module",
   "dependencies": {
     "openai": "^6.15.0"

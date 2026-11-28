@@ -7,9 +7,9 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <meta name="theme-color" content="#1f2329">
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="FPV Voice" />
+  <meta name="apple-mobile-web-app-title" content="FPV Voice v2" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>FPV Voice Commands</title>
+  <title>FPV Voice v2</title>
   <style>
     :root{
       --bg:#1f2329;
@@ -193,7 +193,7 @@ APP_LANGUAGES.filter(([code])=>AUDIO_LANGUAGES.has(code)).forEach(([code,name])=
   option.textContent=name;
   languageSelect.appendChild(option);
 });
-const savedLanguage=localStorage.getItem('fpvVoiceLanguage');
+const savedLanguage=localStorage.getItem('fpvVoiceV2Language');
 languageSelect.value=AUDIO_LANGUAGES.has(savedLanguage) ? savedLanguage : 'uk-UA';
 
 function audioPath(commandId, lang=languageSelect.value){
@@ -288,7 +288,7 @@ window.addEventListener('touchstart',()=>{
 },{once:true});
 
 languageSelect.addEventListener('change',()=>{
-  localStorage.setItem('fpvVoiceLanguage', languageSelect.value);
+  localStorage.setItem('fpvVoiceV2Language', languageSelect.value);
   stopCurrentAudio();
 });
 
@@ -367,7 +367,7 @@ if('serviceWorker' in navigator){
     if(event.data?.type === 'OFFLINE_CACHE_STATUS') setOfflineStatus(event.data.status);
   });
 
-  navigator.serviceWorker.register('./service-worker.js')
+  navigator.serviceWorker.register('./service-worker.js', { scope: './' })
     .then((registration)=>navigator.serviceWorker.ready.then(()=>{
       const worker=navigator.serviceWorker.controller || registration.active;
       worker?.postMessage({type:'CHECK_OFFLINE_CACHE'});

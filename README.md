@@ -1,4 +1,10 @@
-# fpv-voice-app
+# FPV Voice v2
+
+Source snapshot: `hardtmuthsv/fpv-voice-app@ca6b068a8984a8a91cc3b98310595d169c8a5e3b` (main).
+
+GitHub Pages serves the root of `main` at https://hardtmuthsv.github.io/fpv-voice-app-v2/.
+
+When changing cached files, regenerate the asset list and increment `CACHE_VERSION` in `service-worker.js`. The service worker stores offline assets in a v2-only IndexedDB database.
 
 ## Ukrainian spoken phrases
 

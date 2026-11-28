@@ -1,6 +1,7 @@
 {
-  "name": "FPV Voice Commands",
-  "short_name": "FPV Voice",
+  "name": "FPV Voice v2",
+  "short_name": "FPV Voice v2",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

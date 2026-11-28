@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="FPV Voice" />
-  <title>FPV Voice Commands</title>
+  <meta name="apple-mobile-web-app-title" content="FPV Voice v2" />
+  <title>FPV Voice v2</title>
   <style>
     :root{
       --bg:#000000;
@@ -338,7 +338,7 @@ APP_LANGUAGES.filter(([code])=>AUDIO_LANGUAGES.has(code)).forEach(([code,name])=
   option.textContent=name;
   languageSelect.appendChild(option);
 });
-const savedLanguage=localStorage.getItem('fpvVoiceLanguage');
+const savedLanguage=localStorage.getItem('fpvVoiceV2Language');
 languageSelect.value=AUDIO_LANGUAGES.has(savedLanguage) ? savedLanguage : 'uk-UA';
 
 function audioPath(commandId, lang=languageSelect.value){
@@ -419,7 +419,7 @@ window.addEventListener('touchstart',()=>{
 },{once:true});
 
 languageSelect.addEventListener('change',()=>{
-  localStorage.setItem('fpvVoiceLanguage', languageSelect.value);
+  localStorage.setItem('fpvVoiceV2Language', languageSelect.value);
   preloadLanguage();
 });
 </script>
